@@ -11,6 +11,7 @@ from .models import (
     InferenceDeployment,
     ModelCatalog,
     ModelVariant,
+    OwuiModelConfig,
 )
 
 
@@ -93,3 +94,23 @@ class GatewayRouteTargetTable(NetBoxTable):
         model = GatewayRouteTarget
         fields = ("pk", "id", "route", "deployment", "order", "weight", "created", "last_updated")
         default_columns = ("route", "deployment", "order", "weight")
+
+
+class OwuiModelConfigTable(NetBoxTable):
+    display_name = tables.Column(linkify=True)
+    gateway_route = tables.Column(linkify=True)
+    service_instance = tables.Column(linkify=True)
+    web_search = columns.BooleanColumn()
+    code_execution = columns.BooleanColumn()
+    code_interpreter = columns.BooleanColumn()
+    vision = columns.BooleanColumn()
+    native_tools = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_ai:owuimodelconfig_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = OwuiModelConfig
+        fields = ("pk", "id", "display_name", "gateway_route", "service_instance", "web_search",
+                  "code_execution", "code_interpreter", "vision", "native_tools", "tags",
+                  "created", "last_updated")
+        default_columns = ("display_name", "gateway_route", "service_instance", "vision", "native_tools",
+                           "web_search")

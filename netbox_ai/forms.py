@@ -29,6 +29,7 @@ from .models import (
     InferenceDeployment,
     ModelCatalog,
     ModelVariant,
+    OwuiModelConfig,
     validate_deployment_placement,
 )
 
@@ -98,13 +99,14 @@ class InferenceDeploymentForm(NetBoxModelForm):
         FieldSet("served_model_name", "service_instance", "variant", "status", name="Placement"),
         FieldSet("gpus", "tensor_parallel", "pipeline_parallel", name="GPUs & parallelism"),
         FieldSet("gpu_memory_utilization", "max_model_len", "kv_cache_quant", "dtype", "extra_args", name="Runtime"),
+        FieldSet("model_file_system_prompt", name="Model prompt"),
     )
 
     class Meta:
         model = InferenceDeployment
         fields = ["served_model_name", "service_instance", "variant", "status", "gpus", "tensor_parallel",
                   "pipeline_parallel", "gpu_memory_utilization", "max_model_len", "kv_cache_quant", "dtype",
-                  "extra_args", "description", "tags"]
+                  "model_file_system_prompt", "extra_args", "description", "tags"]
 
     def clean(self):
         super().clean()
@@ -133,6 +135,24 @@ class GatewayRouteTargetForm(NetBoxModelForm):
     class Meta:
         model = GatewayRouteTarget
         fields = ["route", "deployment", "order", "weight", "tags"]
+
+
+class OwuiModelConfigForm(NetBoxModelForm):
+    gateway_route = DynamicModelChoiceField(queryset=GatewayRoute.objects.all(), label="Gateway route")
+    service_instance = DynamicModelChoiceField(
+        queryset=ServiceInstance.objects.all(), label="OWUI instance (ServiceInstance)"
+    )
+
+    fieldsets = (
+        FieldSet("gateway_route", "service_instance", "display_name", name="Presentation"),
+        FieldSet("owui_system_prompt", name="OWUI system prompt"),
+        FieldSet("web_search", "code_execution", "code_interpreter", "vision", "native_tools", name="Capabilities"),
+    )
+
+    class Meta:
+        model = OwuiModelConfig
+        fields = ["gateway_route", "service_instance", "display_name", "owui_system_prompt", "web_search",
+                  "code_execution", "code_interpreter", "vision", "native_tools", "tags"]
 
 
 # --- Filter forms -----------------------------------------------------------------------------
@@ -188,3 +208,14 @@ class GatewayRouteTargetFilterForm(NetBoxModelFilterSetForm):
         queryset=InferenceDeployment.objects.all(), required=False, label="Deployment"
     )
     tag = TagFilterField(GatewayRouteTarget)
+
+
+class OwuiModelConfigFilterForm(NetBoxModelFilterSetForm):
+    model = OwuiModelConfig
+    gateway_route_id = DynamicModelMultipleChoiceField(
+        queryset=GatewayRoute.objects.all(), required=False, label="Gateway route"
+    )
+    service_instance_id = DynamicModelMultipleChoiceField(
+        queryset=ServiceInstance.objects.all(), required=False, label="OWUI instance"
+    )
+    tag = TagFilterField(OwuiModelConfig)

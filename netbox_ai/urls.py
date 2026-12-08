@@ -38,4 +38,7 @@ urlpatterns = [
     *_routes("gateway-route-targets", "gatewayroutetarget", models.GatewayRouteTarget,
              views.GatewayRouteTargetListView, views.GatewayRouteTargetEditView, views.GatewayRouteTargetView,
              views.GatewayRouteTargetDeleteView, views.GatewayRouteTargetBulkDeleteView),
+    *_routes("owui-model-configs", "owuimodelconfig", models.OwuiModelConfig,
+             views.OwuiModelConfigListView, views.OwuiModelConfigEditView, views.OwuiModelConfigView,
+             views.OwuiModelConfigDeleteView, views.OwuiModelConfigBulkDeleteView),
 ]

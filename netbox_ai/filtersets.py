@@ -22,6 +22,7 @@ from .models import (
     InferenceDeployment,
     ModelCatalog,
     ModelVariant,
+    OwuiModelConfig,
 )
 
 
@@ -122,4 +123,23 @@ class GatewayRouteTargetFilterSet(NetBoxModelFilterSet):
     def search(self, queryset, name, value):
         return queryset.filter(
             Q(route__public_name__icontains=value) | Q(deployment__served_model_name__icontains=value)
+        )
+
+
+class OwuiModelConfigFilterSet(NetBoxModelFilterSet):
+    gateway_route_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="gateway_route", queryset=GatewayRoute.objects.all(), label="Gateway route (ID)"
+    )
+    service_instance_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="service_instance", queryset=ServiceInstance.objects.all(), label="OWUI instance (ID)"
+    )
+
+    class Meta:
+        model = OwuiModelConfig
+        fields = ["id", "display_name", "web_search", "code_execution", "code_interpreter", "vision",
+                  "native_tools"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(display_name__icontains=value) | Q(gateway_route__public_name__icontains=value)
         )

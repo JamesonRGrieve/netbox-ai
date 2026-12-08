@@ -10,6 +10,7 @@ from ..models import (
     InferenceDeployment,
     ModelCatalog,
     ModelVariant,
+    OwuiModelConfig,
 )
 from .serializers import (
     GatewayRouteSerializer,
@@ -18,6 +19,7 @@ from .serializers import (
     InferenceDeploymentSerializer,
     ModelCatalogSerializer,
     ModelVariantSerializer,
+    OwuiModelConfigSerializer,
 )
 
 
@@ -57,3 +59,9 @@ class GatewayRouteTargetViewSet(NetBoxModelViewSet):
     queryset = GatewayRouteTarget.objects.prefetch_related("route", "deployment", "tags")
     serializer_class = GatewayRouteTargetSerializer
     filterset_class = filtersets.GatewayRouteTargetFilterSet
+
+
+class OwuiModelConfigViewSet(NetBoxModelViewSet):
+    queryset = OwuiModelConfig.objects.prefetch_related("gateway_route", "service_instance", "tags")
+    serializer_class = OwuiModelConfigSerializer
+    filterset_class = filtersets.OwuiModelConfigFilterSet

@@ -9,8 +9,16 @@ from ..filtersets import (
     InferenceDeploymentFilterSet,
     ModelCatalogFilterSet,
     ModelVariantFilterSet,
+    OwuiModelConfigFilterSet,
 )
-from ..models import GatewayRoute, GpuDevice, InferenceDeployment, ModelCatalog, ModelVariant
+from ..models import (
+    GatewayRoute,
+    GpuDevice,
+    InferenceDeployment,
+    ModelCatalog,
+    ModelVariant,
+    OwuiModelConfig,
+)
 from .utils import make_catalog, make_deployment, make_gpu, make_service_instance, make_variant
 
 
@@ -82,3 +90,22 @@ class GatewayRouteFilterTest(TestCase):
     def test_search(self):
         fs = GatewayRouteFilterSet({"q": "gpt"}, queryset=GatewayRoute.objects.all())
         self.assertEqual([r.public_name for r in fs.qs], ["gpt-4o"])
+
+
+class OwuiModelConfigFilterTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        owui = make_service_instance(hostname="owui", catalog_name="openwebui")
+        gw = make_service_instance(hostname="bifrost", catalog_name="bifrost")
+        r1 = GatewayRoute.objects.create(service_instance=gw, public_name="4gb/aura-4b:q6")
+        r2 = GatewayRoute.objects.create(service_instance=gw, public_name="24gb/gemma-4-12b:q4")
+        OwuiModelConfig.objects.create(gateway_route=r1, service_instance=owui, display_name="4gb/aura-4b:q6", vision=True)
+        OwuiModelConfig.objects.create(gateway_route=r2, service_instance=owui, display_name="24gb/gemma-4-12b:q4", vision=False)
+
+    def test_vision(self):
+        fs = OwuiModelConfigFilterSet({"vision": True}, queryset=OwuiModelConfig.objects.all())
+        self.assertEqual([c.display_name for c in fs.qs], ["4gb/aura-4b:q6"])
+
+    def test_search(self):
+        fs = OwuiModelConfigFilterSet({"q": "aura"}, queryset=OwuiModelConfig.objects.all())
+        self.assertEqual([c.display_name for c in fs.qs], ["4gb/aura-4b:q6"])

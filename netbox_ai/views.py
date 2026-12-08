@@ -153,3 +153,28 @@ class GatewayRouteTargetDeleteView(generic.ObjectDeleteView):
 class GatewayRouteTargetBulkDeleteView(generic.BulkDeleteView):
     queryset = models.GatewayRouteTarget.objects.all()
     table = tables.GatewayRouteTargetTable
+
+
+class OwuiModelConfigView(generic.ObjectView):
+    queryset = models.OwuiModelConfig.objects.all()
+
+
+class OwuiModelConfigListView(generic.ObjectListView):
+    queryset = models.OwuiModelConfig.objects.all()
+    table = tables.OwuiModelConfigTable
+    filterset = filtersets.OwuiModelConfigFilterSet
+    filterset_form = forms.OwuiModelConfigFilterForm
+
+
+class OwuiModelConfigEditView(generic.ObjectEditView):
+    queryset = models.OwuiModelConfig.objects.all()
+    form = forms.OwuiModelConfigForm
+
+
+class OwuiModelConfigDeleteView(generic.ObjectDeleteView):
+    queryset = models.OwuiModelConfig.objects.all()
+
+
+class OwuiModelConfigBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.OwuiModelConfig.objects.all()
+    table = tables.OwuiModelConfigTable

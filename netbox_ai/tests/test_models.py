@@ -8,12 +8,14 @@ from django.db.utils import IntegrityError
 from django.test import TestCase
 
 from ..choices import ModalityChoices, QuantizationChoices
-from ..models import GatewayRoute, GatewayRouteTarget
+from ..models import GatewayRoute, GatewayRouteTarget, OwuiModelConfig
 from .utils import (
     make_catalog,
     make_deployment,
     make_device,
     make_gpu,
+    make_owui_config,
+    make_route,
     make_service_instance,
     make_variant,
 )
@@ -146,3 +148,49 @@ class GatewayRouteTest(TestCase):
         GatewayRoute.objects.create(service_instance=si, public_name="claude")
         with self.assertRaises(IntegrityError), transaction.atomic():
             GatewayRoute.objects.create(service_instance=si, public_name="claude")
+
+
+class InferenceDeploymentModelFilePromptTest(TestCase):
+    def test_model_file_system_prompt_persists(self):
+        dep = make_deployment(model_file_system_prompt="You are a terse assistant.")
+        dep.refresh_from_db()
+        self.assertEqual(dep.model_file_system_prompt, "You are a terse assistant.")
+
+    def test_model_file_system_prompt_defaults_blank(self):
+        self.assertEqual(make_deployment().model_file_system_prompt, "")
+
+
+class OwuiModelConfigTest(TestCase):
+    def test_str_prefers_display_name(self):
+        cfg = make_owui_config(display_name="4gb/aura-4b:q6")
+        self.assertTrue(str(cfg).startswith("4gb/aura-4b:q6 @ "))
+        self.assertIn("/plugins/ai/owui-model-configs/", cfg.get_absolute_url())
+
+    def test_str_falls_back_to_public_name(self):
+        route = make_route(public_name="prod-ollama-4gb/aura-4b:q6")
+        cfg = make_owui_config(gateway_route=route)  # no display_name
+        self.assertTrue(str(cfg).startswith("prod-ollama-4gb/aura-4b:q6 @ "))
+
+    def test_capability_defaults_false(self):
+        cfg = make_owui_config()
+        self.assertFalse(cfg.web_search)
+        self.assertFalse(cfg.code_execution)
+        self.assertFalse(cfg.code_interpreter)
+        self.assertFalse(cfg.vision)
+        self.assertFalse(cfg.native_tools)
+
+    def test_unique_per_route_and_instance(self):
+        route = make_route()
+        owui = make_service_instance(hostname="owui", catalog_name="openwebui")
+        make_owui_config(gateway_route=route, service_instance=owui)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            make_owui_config(gateway_route=route, service_instance=owui)
+
+    def test_same_route_different_owui_instance_allowed(self):
+        route = make_route()
+        owui_a = make_service_instance(hostname="owui-desktop", catalog_name="openwebui")
+        owui_b = make_service_instance(hostname="owui-laptop", catalog_name="openwebui")
+        make_owui_config(gateway_route=route, service_instance=owui_a, display_name="a")
+        cfg_b = make_owui_config(gateway_route=route, service_instance=owui_b, display_name="b")
+        self.assertEqual(OwuiModelConfig.objects.filter(gateway_route=route).count(), 2)
+        self.assertEqual(cfg_b.display_name, "b")

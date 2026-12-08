@@ -12,6 +12,7 @@ from ..models import (
     InferenceDeployment,
     ModelCatalog,
     ModelVariant,
+    OwuiModelConfig,
 )
 from .utils import make_catalog, make_device, make_service_instance, make_variant
 
@@ -135,4 +136,24 @@ class GatewayRouteTargetAPITest(_CRUD):
             {"route": route.pk, "deployment": deployments[3].pk, "order": 200, "weight": 1},
             {"route": route.pk, "deployment": deployments[4].pk, "order": 300, "weight": 2},
             {"route": route.pk, "deployment": deployments[5].pk, "order": 400, "weight": 3},
+        ]
+
+
+class OwuiModelConfigAPITest(_CRUD):
+    model = OwuiModelConfig
+    brief_fields = ["display", "display_name", "gateway_route", "id", "service_instance", "url"]
+    bulk_update_data = {"vision": True}
+
+    @classmethod
+    def setUpTestData(cls):
+        owui = make_service_instance(hostname="owui", catalog_name="openwebui")
+        gateway = make_service_instance(hostname="bifrost", catalog_name="bifrost")
+        for n in ("m1", "m2", "m3"):
+            route = GatewayRoute.objects.create(service_instance=gateway, public_name=n)
+            OwuiModelConfig.objects.create(gateway_route=route, service_instance=owui, display_name=n)
+        c_routes = [GatewayRoute.objects.create(service_instance=gateway, public_name=f"c{i}") for i in range(3)]
+        cls.create_data = [
+            {"gateway_route": c_routes[0].pk, "service_instance": owui.pk, "display_name": "c1", "vision": True},
+            {"gateway_route": c_routes[1].pk, "service_instance": owui.pk, "display_name": "c2"},
+            {"gateway_route": c_routes[2].pk, "service_instance": owui.pk, "display_name": "c3", "native_tools": True},
         ]

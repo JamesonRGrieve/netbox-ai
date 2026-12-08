@@ -197,6 +197,12 @@ class InferenceDeployment(NetBoxModel):
     dtype = models.CharField(max_length=16, choices=DTypeChoices, default=DTypeChoices.AUTO)
     served_model_name = models.CharField(max_length=200, help_text="Name the backend serves the model under.")
     status = models.CharField(max_length=16, choices=DeploymentStatusChoices, default=DeploymentStatusChoices.PLANNED)
+    model_file_system_prompt = models.TextField(
+        blank=True,
+        help_text="SYSTEM directive baked into the backend model definition (Ollama Modelfile SYSTEM / vLLM "
+        "chat-template system) — the always-apply prompt at the model level, distinct from the per-OWUI "
+        "system prompt on OwuiModelConfig.",
+    )
     extra_args = ArrayField(
         models.CharField(max_length=200), default=list, blank=True,
         help_text="Bounded escape hatch for backend args not yet a typed field (DESIGN §8 — ratchet to zero).",
@@ -357,3 +363,54 @@ class GatewayRouteTarget(NetBoxModel):
 
     def get_absolute_url(self):
         return reverse("plugins:netbox_ai:gatewayroutetarget", args=[self.pk])
+
+
+class OwuiModelConfig(NetBoxModel):
+    """How one :class:`GatewayRoute` (the bifrost public model an OpenWebUI instance consumes) is
+    presented and gated **inside a specific OWUI** :class:`netbox_services.ServiceInstance` — its
+    display name, OWUI-level system prompt, and per-model capability toggles. Realized by the
+    openwebui provider as a workspace-model override; keyed per (route, OWUI instance) so different
+    OWUI instances can present the same model differently. Distinct from
+    :attr:`InferenceDeployment.model_file_system_prompt` (the model-file/backend-level prompt)."""
+
+    gateway_route = models.ForeignKey(
+        GatewayRoute, on_delete=models.CASCADE, related_name="owui_configs",
+        help_text="The bifrost public model this OWUI config presents.",
+    )
+    service_instance = models.ForeignKey(
+        "netbox_services.ServiceInstance", on_delete=models.CASCADE, related_name="owui_model_configs",
+        help_text="The OpenWebUI instance this config applies to.",
+    )
+    display_name = models.CharField(
+        max_length=200, blank=True, help_text="Name OWUI shows for the model (e.g. 4gb/aura-4b:q6)."
+    )
+    owui_system_prompt = models.TextField(
+        blank=True,
+        help_text="OWUI-level default system prompt — applies only within OWUI, layered on the served model "
+        "(distinct from the model-file system prompt).",
+    )
+    web_search = models.BooleanField(default=False, help_text="Offer web search for this model in OWUI.")
+    code_execution = models.BooleanField(default=False, help_text="Offer code execution for this model in OWUI.")
+    code_interpreter = models.BooleanField(
+        default=False, help_text="Offer the code interpreter for this model in OWUI."
+    )
+    vision = models.BooleanField(default=False, help_text="Model accepts image input (vision capability).")
+    native_tools = models.BooleanField(
+        default=False, help_text="Model supports native tool/function calling (send tools to the backend)."
+    )
+
+    class Meta:
+        ordering = ["service_instance", "gateway_route"]
+        verbose_name = "OWUI Model Config"
+        verbose_name_plural = "OWUI Model Configs"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["gateway_route", "service_instance"], name="netbox_ai_owuimodelconfig_unique"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.display_name or self.gateway_route.public_name} @ {self.service_instance}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_ai:owuimodelconfig", args=[self.pk])

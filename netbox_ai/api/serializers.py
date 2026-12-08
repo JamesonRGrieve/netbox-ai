@@ -18,6 +18,7 @@ from ..models import (
     InferenceDeployment,
     ModelCatalog,
     ModelVariant,
+    OwuiModelConfig,
 )
 
 _META = ["tags", "custom_fields", "created", "last_updated"]
@@ -86,8 +87,8 @@ class InferenceDeploymentSerializer(NetBoxModelSerializer):
         model = InferenceDeployment
         fields = ["id", "url", "display", "served_model_name", "service_instance", "variant", "gpus",
                   "status", "tensor_parallel", "pipeline_parallel", "gpu_memory_utilization", "max_model_len",
-                  "kv_cache_quant", "dtype", "extra_args", "estimated_vram_gb", "estimated_vram_total_gb",
-                  "description", *_META]
+                  "kv_cache_quant", "dtype", "model_file_system_prompt", "extra_args", "estimated_vram_gb",
+                  "estimated_vram_total_gb", "description", *_META]
         brief_fields = ["id", "url", "display", "served_model_name", "status"]
 
 
@@ -128,3 +129,16 @@ class GatewayRouteTargetSerializer(NetBoxModelSerializer):
         model = GatewayRouteTarget
         fields = ["id", "url", "display", "route", "deployment", "order", "weight", *_META]
         brief_fields = ["id", "url", "display", "deployment", "order"]
+
+
+class OwuiModelConfigSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_ai-api:owuimodelconfig-detail")
+    gateway_route = GatewayRouteSerializer(nested=True)
+    service_instance = ServiceInstanceSerializer(nested=True)
+
+    class Meta:
+        model = OwuiModelConfig
+        fields = ["id", "url", "display", "gateway_route", "service_instance", "display_name",
+                  "owui_system_prompt", "web_search", "code_execution", "code_interpreter", "vision",
+                  "native_tools", *_META]
+        brief_fields = ["id", "url", "display", "gateway_route", "service_instance", "display_name"]

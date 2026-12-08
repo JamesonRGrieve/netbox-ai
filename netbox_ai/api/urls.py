@@ -13,5 +13,6 @@ router.register("gpu-devices", views.GpuDeviceViewSet)
 router.register("inference-deployments", views.InferenceDeploymentViewSet)
 router.register("gateway-routes", views.GatewayRouteViewSet)
 router.register("gateway-route-targets", views.GatewayRouteTargetViewSet)
+router.register("owui-model-configs", views.OwuiModelConfigViewSet)
 
 urlpatterns = router.urls

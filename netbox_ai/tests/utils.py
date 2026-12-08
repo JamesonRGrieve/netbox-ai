@@ -8,7 +8,14 @@ import itertools
 from netbox_services.models import ServiceCatalog, ServiceInstance
 from utilities.testing import create_test_device
 
-from ..models import GpuDevice, InferenceDeployment, ModelCatalog, ModelVariant
+from ..models import (
+    GatewayRoute,
+    GpuDevice,
+    InferenceDeployment,
+    ModelCatalog,
+    ModelVariant,
+    OwuiModelConfig,
+)
 
 _seq = itertools.count(1)
 
@@ -54,3 +61,18 @@ def make_deployment(service_instance=None, variant=None, served_model_name="qwen
     if gpus:
         deployment.gpus.set(gpus)
     return deployment
+
+
+def make_route(service_instance=None, public_name=None):
+    service_instance = service_instance or make_service_instance(hostname="bifrost", catalog_name="bifrost")
+    return GatewayRoute.objects.create(
+        service_instance=service_instance, public_name=public_name or f"route-{next(_seq)}"
+    )
+
+
+def make_owui_config(gateway_route=None, service_instance=None, **kwargs):
+    gateway_route = gateway_route or make_route()
+    service_instance = service_instance or make_service_instance(hostname="owui", catalog_name="openwebui")
+    return OwuiModelConfig.objects.create(
+        gateway_route=gateway_route, service_instance=service_instance, **kwargs
+    )
