@@ -17,17 +17,24 @@ from ..models import (
 from .utils import make_catalog, make_device, make_service_instance, make_variant
 
 
-class _CRUD(
+class _PluginAPI:
+    """Plugin API views live under the `plugins-api:` namespace. A plain mixin, not a TestCase,
+    so the runner never collects it as a model-less test class."""
+
+    view_namespace = "plugins-api:netbox_ai"
+
+
+_CRUD = (
+    _PluginAPI,
     APIViewTestCases.GetObjectViewTestCase,
     APIViewTestCases.ListObjectsViewTestCase,
     APIViewTestCases.CreateObjectViewTestCase,
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
-):
-    pass
+)
 
 
-class ModelCatalogAPITest(_CRUD):
+class ModelCatalogAPITest(*_CRUD):
     model = ModelCatalog
     brief_fields = ["display", "display_name", "id", "name", "url"]
     bulk_update_data = {"license": "MIT"}
@@ -43,7 +50,7 @@ class ModelCatalogAPITest(_CRUD):
         ]
 
 
-class ModelVariantAPITest(_CRUD):
+class ModelVariantAPITest(*_CRUD):
     model = ModelVariant
     brief_fields = ["display", "id", "model", "quant", "url"]
     bulk_update_data = {"recommended_context": 4096}
@@ -60,7 +67,7 @@ class ModelVariantAPITest(_CRUD):
         ]
 
 
-class GpuDeviceAPITest(_CRUD):
+class GpuDeviceAPITest(*_CRUD):
     model = GpuDevice
     brief_fields = ["device", "display", "id", "index", "url"]
     bulk_update_data = {"interconnect_group": "nvlink0"}
@@ -77,7 +84,7 @@ class GpuDeviceAPITest(_CRUD):
         ]
 
 
-class InferenceDeploymentAPITest(_CRUD):
+class InferenceDeploymentAPITest(*_CRUD):
     model = InferenceDeployment
     brief_fields = ["display", "id", "served_model_name", "status", "url"]
     bulk_update_data = {"status": "active"}
@@ -97,7 +104,7 @@ class InferenceDeploymentAPITest(_CRUD):
         ]
 
 
-class GatewayRouteAPITest(_CRUD):
+class GatewayRouteAPITest(*_CRUD):
     model = GatewayRoute
     brief_fields = ["display", "id", "public_name", "url"]
     bulk_update_data = {"rate_limit": 120}
@@ -114,7 +121,7 @@ class GatewayRouteAPITest(_CRUD):
         ]
 
 
-class GatewayRouteTargetAPITest(_CRUD):
+class GatewayRouteTargetAPITest(*_CRUD):
     model = GatewayRouteTarget
     brief_fields = ["deployment", "display", "id", "order", "url"]
     bulk_update_data = {"weight": 5}
@@ -140,7 +147,7 @@ class GatewayRouteTargetAPITest(_CRUD):
         ]
 
 
-class OwuiModelConfigAPITest(_CRUD):
+class OwuiModelConfigAPITest(*_CRUD):
     model = OwuiModelConfig
     brief_fields = ["display", "display_name", "gateway_route", "id", "service_instance", "url"]
     bulk_update_data = {"vision": True}
