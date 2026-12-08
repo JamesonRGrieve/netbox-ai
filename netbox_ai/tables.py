@@ -66,7 +66,7 @@ class InferenceDeploymentTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = InferenceDeployment
-        fields = ("pk", "id", "served_model_name", "service_instance", "variant", "status",
+        fields = ("pk", "id", "served_model_name", "service_instance", "variant", "status", "engine_version",
                   "tensor_parallel", "pipeline_parallel", "gpu_memory_utilization", "max_model_len",
                   "kv_cache_quant", "dtype", "estimated_vram_gb", "tags", "created", "last_updated")
         default_columns = ("served_model_name", "service_instance", "variant", "status",

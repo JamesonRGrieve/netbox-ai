@@ -68,11 +68,15 @@ class GpuDeviceFilterTest(TestCase):
 class InferenceDeploymentFilterTest(TestCase):
     @classmethod
     def setUpTestData(cls):
-        make_deployment(served_model_name="qwen-coder", status="active")
-        make_deployment(served_model_name="gemma-chat", status="planned")
+        make_deployment(served_model_name="qwen-coder", status="active", engine_version="0.34.0")
+        make_deployment(served_model_name="gemma-chat", status="planned", engine_version="0.35.0rc1.dev424")
 
     def test_status(self):
         fs = InferenceDeploymentFilterSet({"status": ["active"]}, queryset=InferenceDeployment.objects.all())
+        self.assertEqual([d.served_model_name for d in fs.qs], ["qwen-coder"])
+
+    def test_engine_version(self):
+        fs = InferenceDeploymentFilterSet({"engine_version": ["0.34.0"]}, queryset=InferenceDeployment.objects.all())
         self.assertEqual([d.served_model_name for d in fs.qs], ["qwen-coder"])
 
     def test_search(self):

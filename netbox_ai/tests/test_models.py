@@ -160,6 +160,23 @@ class InferenceDeploymentModelFilePromptTest(TestCase):
         self.assertEqual(make_deployment().model_file_system_prompt, "")
 
 
+class InferenceDeploymentEngineVersionTest(TestCase):
+    def test_engine_version_persists(self):
+        dep = make_deployment(engine_version="0.35.0rc1.dev424")
+        dep.refresh_from_db()
+        self.assertEqual(dep.engine_version, "0.35.0rc1.dev424")
+
+    def test_engine_version_defaults_blank(self):
+        self.assertEqual(make_deployment().engine_version, "")
+
+    def test_engine_version_is_bounded(self):
+        dep = make_deployment()
+        dep.engine_version = "9" * 65
+        with self.assertRaises(ValidationError) as cm:
+            dep.full_clean()
+        self.assertIn("engine_version", cm.exception.message_dict)
+
+
 class OwuiModelConfigTest(TestCase):
     def test_str_prefers_display_name(self):
         cfg = make_owui_config(display_name="4gb/aura-4b:q6")

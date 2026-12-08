@@ -96,7 +96,7 @@ class InferenceDeploymentForm(NetBoxModelForm):
     gpus = DynamicModelMultipleChoiceField(queryset=GpuDevice.objects.all(), required=False)
 
     fieldsets = (
-        FieldSet("served_model_name", "service_instance", "variant", "status", name="Placement"),
+        FieldSet("served_model_name", "service_instance", "variant", "status", "engine_version", name="Placement"),
         FieldSet("gpus", "tensor_parallel", "pipeline_parallel", name="GPUs & parallelism"),
         FieldSet("gpu_memory_utilization", "max_model_len", "kv_cache_quant", "dtype", "extra_args", name="Runtime"),
         FieldSet("model_file_system_prompt", name="Model prompt"),
@@ -104,7 +104,7 @@ class InferenceDeploymentForm(NetBoxModelForm):
 
     class Meta:
         model = InferenceDeployment
-        fields = ["served_model_name", "service_instance", "variant", "status", "gpus", "tensor_parallel",
+        fields = ["served_model_name", "service_instance", "variant", "status", "engine_version", "gpus", "tensor_parallel",
                   "pipeline_parallel", "gpu_memory_utilization", "max_model_len", "kv_cache_quant", "dtype",
                   "model_file_system_prompt", "extra_args", "description", "tags"]
 

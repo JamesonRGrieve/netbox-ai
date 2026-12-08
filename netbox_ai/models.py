@@ -197,6 +197,11 @@ class InferenceDeployment(NetBoxModel):
     dtype = models.CharField(max_length=16, choices=DTypeChoices, default=DTypeChoices.AUTO)
     served_model_name = models.CharField(max_length=200, help_text="Name the backend serves the model under.")
     status = models.CharField(max_length=16, choices=DeploymentStatusChoices, default=DeploymentStatusChoices.PLANNED)
+    engine_version = models.CharField(
+        max_length=64, blank=True,
+        help_text="Backend engine release this deployment runs on (e.g. vLLM 0.34.0 or 0.35.0rc1.dev424); the "
+        "renderer builds one engine environment per distinct version. Blank = the backend's default.",
+    )
     model_file_system_prompt = models.TextField(
         blank=True,
         help_text="SYSTEM directive baked into the backend model definition (Ollama Modelfile SYSTEM / vLLM "

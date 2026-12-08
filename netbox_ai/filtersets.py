@@ -86,7 +86,7 @@ class InferenceDeploymentFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = InferenceDeployment
-        fields = ["id", "served_model_name", "tensor_parallel", "pipeline_parallel", "max_model_len"]
+        fields = ["id", "served_model_name", "tensor_parallel", "pipeline_parallel", "max_model_len", "engine_version"]
 
     def search(self, queryset, name, value):
         return queryset.filter(

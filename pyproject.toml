@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-ai"
-version = "0.0.1"
+version = "0.0.2"
 description = "Native NetBox source of truth for AI/LLM deployment intent — model catalog + VRAM-aware GPU placement + gateway routing"
 readme = "README.md"
 requires-python = ">=3.10"

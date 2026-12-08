@@ -92,7 +92,8 @@ class InferenceDeploymentAPITest(_CRUD):
         cls.create_data = [
             {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c1"},
             {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c2"},
-            {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c3"},
+            {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c3",
+             "engine_version": "0.35.0rc1.dev424"},
         ]
 
 

@@ -86,7 +86,8 @@ class InferenceDeploymentSerializer(NetBoxModelSerializer):
     class Meta:
         model = InferenceDeployment
         fields = ["id", "url", "display", "served_model_name", "service_instance", "variant", "gpus",
-                  "status", "tensor_parallel", "pipeline_parallel", "gpu_memory_utilization", "max_model_len",
+                  "status", "engine_version", "tensor_parallel", "pipeline_parallel", "gpu_memory_utilization",
+                  "max_model_len",
                   "kv_cache_quant", "dtype", "model_file_system_prompt", "extra_args", "estimated_vram_gb",
                   "estimated_vram_total_gb", "description", *_META]
         brief_fields = ["id", "url", "display", "served_model_name", "status"]

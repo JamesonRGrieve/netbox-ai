@@ -18,7 +18,7 @@ weights are an object-store / registry *reference*, never a stored blob.
 """
 from netbox.plugins import PluginConfig
 
-__version__ = "0.0.1"
+__version__ = "0.0.2"
 
 
 class NetBoxAIConfig(PluginConfig):
