@@ -61,7 +61,7 @@ class GpuDeviceFilterTest(TestCase):
         make_gpu(index=1, interconnect_group="pcie")
 
     def test_interconnect_group(self):
-        fs = GpuDeviceFilterSet({"interconnect_group": "nvlink0"}, queryset=GpuDevice.objects.all())
+        fs = GpuDeviceFilterSet({"interconnect_group": ["nvlink0"]}, queryset=GpuDevice.objects.all())
         self.assertEqual(fs.qs.count(), 1)
 
 
