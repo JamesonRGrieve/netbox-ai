@@ -3,9 +3,10 @@
 from netbox.views import generic
 
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class ModelCatalogView(generic.ObjectView):
+class ModelCatalogView(GenericDetailView):
     queryset = models.ModelCatalog.objects.all()
 
 
@@ -30,7 +31,7 @@ class ModelCatalogBulkDeleteView(generic.BulkDeleteView):
     table = tables.ModelCatalogTable
 
 
-class ModelVariantView(generic.ObjectView):
+class ModelVariantView(GenericDetailView):
     queryset = models.ModelVariant.objects.all()
 
 
@@ -55,7 +56,7 @@ class ModelVariantBulkDeleteView(generic.BulkDeleteView):
     table = tables.ModelVariantTable
 
 
-class GpuDeviceView(generic.ObjectView):
+class GpuDeviceView(GenericDetailView):
     queryset = models.GpuDevice.objects.all()
 
 
@@ -80,7 +81,7 @@ class GpuDeviceBulkDeleteView(generic.BulkDeleteView):
     table = tables.GpuDeviceTable
 
 
-class InferenceDeploymentView(generic.ObjectView):
+class InferenceDeploymentView(GenericDetailView):
     queryset = models.InferenceDeployment.objects.all()
 
 
@@ -105,7 +106,7 @@ class InferenceDeploymentBulkDeleteView(generic.BulkDeleteView):
     table = tables.InferenceDeploymentTable
 
 
-class GatewayRouteView(generic.ObjectView):
+class GatewayRouteView(GenericDetailView):
     queryset = models.GatewayRoute.objects.all()
 
 
@@ -130,7 +131,7 @@ class GatewayRouteBulkDeleteView(generic.BulkDeleteView):
     table = tables.GatewayRouteTable
 
 
-class GatewayRouteTargetView(generic.ObjectView):
+class GatewayRouteTargetView(GenericDetailView):
     queryset = models.GatewayRouteTarget.objects.all()
 
 
@@ -155,7 +156,7 @@ class GatewayRouteTargetBulkDeleteView(generic.BulkDeleteView):
     table = tables.GatewayRouteTargetTable
 
 
-class OwuiModelConfigView(generic.ObjectView):
+class OwuiModelConfigView(GenericDetailView):
     queryset = models.OwuiModelConfig.objects.all()
 
 

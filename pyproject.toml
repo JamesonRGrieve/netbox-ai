@@ -23,6 +23,10 @@ Repository = "https://github.com/JamesonRGrieve/netbox-ai"
 [tool.setuptools.packages.find]
 include = ["netbox_ai*"]
 
+[tool.setuptools.package-data]
+# Templates must ship in the wheel: prod installs a non-editable wheel from git.
+netbox_ai = ["templates/**/*.html"]
+
 [tool.black]
 line-length = 100
 

@@ -1,0 +1,41 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load i18n %}
+{% comment %}
+  The fallback detail page (detail.py → GenericDetailView). Same in every netbox-* plugin; change it in
+  netbox-services, the reference copy, first.
+{% endcomment %}
+{% block content %}
+<div class="row">
+  <div class="col col-12 col-xl-6">
+    <div class="card">
+      <h2 class="card-header">{{ object|meta:"verbose_name"|bettertitle }}</h2>
+      <table class="table table-hover attr-table">
+        {% for row in detail_rows %}{% if row.kind != "json" and row.kind != "text" %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td>
+            {% if row.kind == "object" %}{{ row.value|linkify|placeholder }}
+            {% elif row.kind == "objects" %}{% for item in row.value %}{{ item|linkify }}{% if not forloop.last %}, {% endif %}{% empty %}{{ ''|placeholder }}{% endfor %}
+            {% elif row.kind == "bool" %}{% checkmark row.value %}
+            {% elif row.kind == "list" %}{{ row.value|join:", "|placeholder }}
+            {% else %}{{ row.value|placeholder }}{% endif %}
+          </td>
+        </tr>
+        {% endif %}{% endfor %}
+      </table>
+    </div>
+    {% include 'inc/panels/tags.html' %}
+  </div>
+  <div class="col col-12 col-xl-6">
+    {% include 'inc/panels/custom_fields.html' %}
+    {% for row in detail_rows %}{% if row.kind == "json" or row.kind == "text" %}
+    <div class="card">
+      <h2 class="card-header">{{ row.label }}</h2>
+      <div class="card-body">{% if row.value %}<pre class="mb-0">{{ row.value }}</pre>{% else %}<span class="text-muted">{% trans "None" %}</span>{% endif %}</div>
+    </div>
+    {% endif %}{% endfor %}
+    {% if detail_has_comments %}{% include 'inc/panels/comments.html' %}{% endif %}
+  </div>
+</div>
+{% endblock %}
