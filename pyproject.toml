@@ -25,12 +25,33 @@ include = ["netbox_ai*"]
 
 [tool.setuptools.package-data]
 # Templates must ship in the wheel: prod installs a non-editable wheel from git.
-netbox_ai = ["templates/**/*.html"]
+netbox_ai = ["templates/**/*.html", "py.typed"]
 
-[tool.black]
-line-length = 100
+[tool.ruff]
+line-length = 120
+# Django-generated migrations keep the framework's own list literals.
+extend-exclude = ["netbox_ai/migrations"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "netbox.settings"
 python_files = ["test_*.py"]
 addopts = "-v"
+
+# Ratchets (Code Quality and Testing; Python §3, §12): tools/ratchet.py compares every metric with .ratchet-baseline.json.
+[tool.basedpyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+include = ["netbox_ai", "tools"]
+exclude = ["netbox_ai/migrations"]
+reportUnnecessaryTypeIgnoreComment = "error"
+
+[tool.coverage.run]
+branch = true
+source = ["netbox_ai"]
+omit = ["*/migrations/*", "*/tests/*"]
+# Django's --parallel runner forks workers; coverage follows them and the gate combines their data.
+concurrency = ["multiprocessing"]
+parallel = true
+
+[tool.coverage.report]
+exclude_also = ["if TYPE_CHECKING:"]
