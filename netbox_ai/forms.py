@@ -3,6 +3,7 @@
 InventoryItem) reconciled in ``clean()``; placement validation runs in
 ``InferenceDeploymentForm.clean`` against the submitted GPU set (the ORM path is covered by the
 ``m2m_changed`` signal backstop)."""
+
 from dcim.models import Device, InventoryItem, Module
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
@@ -44,8 +45,20 @@ class ModelCatalogForm(NetBoxModelForm):
 
     class Meta:
         model = ModelCatalog
-        fields = ["name", "display_name", "description", "architecture", "parameter_count", "modality",
-                  "source_type", "source", "license", "default_context", "max_context", "tags"]
+        fields = [
+            "name",
+            "display_name",
+            "description",
+            "architecture",
+            "parameter_count",
+            "modality",
+            "source_type",
+            "source",
+            "license",
+            "default_context",
+            "max_context",
+            "tags",
+        ]
 
 
 class ModelVariantForm(NetBoxModelForm):
@@ -91,7 +104,9 @@ class GpuDeviceForm(NetBoxModelForm):
 
 
 class InferenceDeploymentForm(NetBoxModelForm):
-    service_instance = DynamicModelChoiceField(queryset=ServiceInstance.objects.all(), label="Backend (ServiceInstance)")
+    service_instance = DynamicModelChoiceField(
+        queryset=ServiceInstance.objects.all(), label="Backend (ServiceInstance)"
+    )
     variant = DynamicModelChoiceField(queryset=ModelVariant.objects.all())
     gpus = DynamicModelMultipleChoiceField(queryset=GpuDevice.objects.all(), required=False)
 
@@ -104,9 +119,24 @@ class InferenceDeploymentForm(NetBoxModelForm):
 
     class Meta:
         model = InferenceDeployment
-        fields = ["served_model_name", "service_instance", "variant", "status", "engine_version", "gpus", "tensor_parallel",
-                  "pipeline_parallel", "gpu_memory_utilization", "max_model_len", "kv_cache_quant", "dtype",
-                  "model_file_system_prompt", "extra_args", "description", "tags"]
+        fields = [
+            "served_model_name",
+            "service_instance",
+            "variant",
+            "status",
+            "engine_version",
+            "gpus",
+            "tensor_parallel",
+            "pipeline_parallel",
+            "gpu_memory_utilization",
+            "max_model_len",
+            "kv_cache_quant",
+            "dtype",
+            "model_file_system_prompt",
+            "extra_args",
+            "description",
+            "tags",
+        ]
 
     def clean(self):
         super().clean()
@@ -117,11 +147,11 @@ class InferenceDeploymentForm(NetBoxModelForm):
 
 
 class GatewayRouteForm(NetBoxModelForm):
-    service_instance = DynamicModelChoiceField(queryset=ServiceInstance.objects.all(), label="Gateway (ServiceInstance)")
-
-    fieldsets = (
-        FieldSet("public_name", "service_instance", "status", "rate_limit", "description", name="Route"),
+    service_instance = DynamicModelChoiceField(
+        queryset=ServiceInstance.objects.all(), label="Gateway (ServiceInstance)"
     )
+
+    fieldsets = (FieldSet("public_name", "service_instance", "status", "rate_limit", "description", name="Route"),)
 
     class Meta:
         model = GatewayRoute
@@ -151,8 +181,18 @@ class OwuiModelConfigForm(NetBoxModelForm):
 
     class Meta:
         model = OwuiModelConfig
-        fields = ["gateway_route", "service_instance", "display_name", "owui_system_prompt", "web_search",
-                  "code_execution", "code_interpreter", "vision", "native_tools", "tags"]
+        fields = [
+            "gateway_route",
+            "service_instance",
+            "display_name",
+            "owui_system_prompt",
+            "web_search",
+            "code_execution",
+            "code_interpreter",
+            "vision",
+            "native_tools",
+            "tags",
+        ]
 
 
 # --- Filter forms -----------------------------------------------------------------------------

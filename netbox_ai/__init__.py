@@ -16,6 +16,7 @@ validation** (NetBox is the SoT + validator; an external planner decides placeme
 ``netbox-services``; secret values never live here. Live GPU telemetry is monitoring's job; model
 weights are an object-store / registry *reference*, never a stored blob.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.0.2"

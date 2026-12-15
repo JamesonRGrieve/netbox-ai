@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests over a real DB — representative field filters + the global ``search`` for each
 model."""
+
 from django.test import TestCase
 
 from ..filtersets import (
@@ -103,8 +104,12 @@ class OwuiModelConfigFilterTest(TestCase):
         gw = make_service_instance(hostname="bifrost", catalog_name="bifrost")
         r1 = GatewayRoute.objects.create(service_instance=gw, public_name="4gb/aura-4b:q6")
         r2 = GatewayRoute.objects.create(service_instance=gw, public_name="24gb/gemma-4-12b:q4")
-        OwuiModelConfig.objects.create(gateway_route=r1, service_instance=owui, display_name="4gb/aura-4b:q6", vision=True)
-        OwuiModelConfig.objects.create(gateway_route=r2, service_instance=owui, display_name="24gb/gemma-4-12b:q4", vision=False)
+        OwuiModelConfig.objects.create(
+            gateway_route=r1, service_instance=owui, display_name="4gb/aura-4b:q6", vision=True
+        )
+        OwuiModelConfig.objects.create(
+            gateway_route=r2, service_instance=owui, display_name="24gb/gemma-4-12b:q4", vision=False
+        )
 
     def test_vision(self):
         fs = OwuiModelConfigFilterSet({"vision": True}, queryset=OwuiModelConfig.objects.all())

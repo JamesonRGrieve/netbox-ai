@@ -5,6 +5,7 @@ that bypass the form, re-running :func:`validate_deployment_placement` against t
 Connected in :meth:`NetBoxAIConfig.ready`. The VRAM budget is a cross-row count check (not a DB
 constraint), so it is validation-only and can race under truly-concurrent writes (documented;
 acceptable — the planner is the single writer)."""
+
 from django.db.models.signals import m2m_changed
 from django.dispatch import receiver
 

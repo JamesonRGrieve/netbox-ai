@@ -3,6 +3,7 @@
 rows over a real ``netbox_services.ServiceInstance`` on a real core ``dcim.Device`` (no mocks). A
 monotonic counter uniquifies the auto-generated names so a single test can build several fixtures
 without tripping the unique constraints; callers that assert on a name pass it explicitly."""
+
 import itertools
 
 from netbox_services.models import ServiceCatalog, ServiceInstance
@@ -47,8 +48,11 @@ def make_service_instance(device=None, hostname=None, catalog_name="vllm"):
 def make_gpu(device=None, index=0, vram_total_gb_override=24.0, interconnect_group="", **kwargs):
     device = device or make_device()
     return GpuDevice.objects.create(
-        device=device, index=index, vram_total_gb_override=vram_total_gb_override,
-        interconnect_group=interconnect_group, **kwargs
+        device=device,
+        index=index,
+        vram_total_gb_override=vram_total_gb_override,
+        interconnect_group=interconnect_group,
+        **kwargs,
     )
 
 
@@ -73,6 +77,4 @@ def make_route(service_instance=None, public_name=None):
 def make_owui_config(gateway_route=None, service_instance=None, **kwargs):
     gateway_route = gateway_route or make_route()
     service_instance = service_instance or make_service_instance(hostname="owui", catalog_name="openwebui")
-    return OwuiModelConfig.objects.create(
-        gateway_route=gateway_route, service_instance=service_instance, **kwargs
-    )
+    return OwuiModelConfig.objects.create(gateway_route=gateway_route, service_instance=service_instance, **kwargs)

@@ -3,6 +3,7 @@
 ``dcim`` and the sibling ``netbox_services`` plugin nest those plugins' own serializers; the GPU
 hardware GFK mirrors the ``ServiceInstance.parent`` read pattern; derived figures
 (``vram_total_gb``, ``estimated_vram_gb``) are read-only."""
+
 from dcim.api.serializers import DeviceSerializer
 from django.contrib.contenttypes.models import ContentType
 from drf_spectacular.utils import extend_schema_field
@@ -29,9 +30,23 @@ class ModelCatalogSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = ModelCatalog
-        fields = ["id", "url", "display", "name", "display_name", "description", "architecture",
-                  "parameter_count", "modality", "source_type", "source", "license", "default_context",
-                  "max_context", *_META]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "name",
+            "display_name",
+            "description",
+            "architecture",
+            "parameter_count",
+            "modality",
+            "source_type",
+            "source",
+            "license",
+            "default_context",
+            "max_context",
+            *_META,
+        ]
         brief_fields = ["id", "url", "display", "name", "display_name"]
 
 
@@ -55,9 +70,22 @@ class GpuDeviceSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GpuDevice
-        fields = ["id", "url", "display", "device", "index", "gpu_hardware_object_type",
-                  "gpu_hardware_object_id", "gpu_hardware", "vram_total_gb", "vram_total_gb_override",
-                  "reserved_vram_gb", "interconnect_group", "description", *_META]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "device",
+            "index",
+            "gpu_hardware_object_type",
+            "gpu_hardware_object_id",
+            "gpu_hardware",
+            "vram_total_gb",
+            "vram_total_gb_override",
+            "reserved_vram_gb",
+            "interconnect_group",
+            "description",
+            *_META,
+        ]
         brief_fields = ["id", "url", "display", "device", "index"]
 
     @extend_schema_field(serializers.JSONField(allow_null=True))
@@ -85,11 +113,29 @@ class InferenceDeploymentSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = InferenceDeployment
-        fields = ["id", "url", "display", "served_model_name", "service_instance", "variant", "gpus",
-                  "status", "engine_version", "tensor_parallel", "pipeline_parallel", "gpu_memory_utilization",
-                  "max_model_len",
-                  "kv_cache_quant", "dtype", "model_file_system_prompt", "extra_args", "estimated_vram_gb",
-                  "estimated_vram_total_gb", "description", *_META]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "served_model_name",
+            "service_instance",
+            "variant",
+            "gpus",
+            "status",
+            "engine_version",
+            "tensor_parallel",
+            "pipeline_parallel",
+            "gpu_memory_utilization",
+            "max_model_len",
+            "kv_cache_quant",
+            "dtype",
+            "model_file_system_prompt",
+            "extra_args",
+            "estimated_vram_gb",
+            "estimated_vram_total_gb",
+            "description",
+            *_META,
+        ]
         brief_fields = ["id", "url", "display", "served_model_name", "status"]
 
 
@@ -103,8 +149,18 @@ class GatewayRouteSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GatewayRoute
-        fields = ["id", "url", "display", "public_name", "service_instance", "status", "rate_limit",
-                  "targets", "description", *_META]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "public_name",
+            "service_instance",
+            "status",
+            "rate_limit",
+            "targets",
+            "description",
+            *_META,
+        ]
         brief_fields = ["id", "url", "display", "public_name"]
 
     @extend_schema_field(serializers.ListField(child=serializers.JSONField()))
@@ -139,7 +195,19 @@ class OwuiModelConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = OwuiModelConfig
-        fields = ["id", "url", "display", "gateway_route", "service_instance", "display_name",
-                  "owui_system_prompt", "web_search", "code_execution", "code_interpreter", "vision",
-                  "native_tools", *_META]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "gateway_route",
+            "service_instance",
+            "display_name",
+            "owui_system_prompt",
+            "web_search",
+            "code_execution",
+            "code_interpreter",
+            "vision",
+            "native_tools",
+            *_META,
+        ]
         brief_fields = ["id", "url", "display", "gateway_route", "service_instance", "display_name"]

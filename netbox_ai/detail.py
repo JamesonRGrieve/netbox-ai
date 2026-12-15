@@ -26,9 +26,7 @@ if TYPE_CHECKING:
 
 # Shown elsewhere on the page (tags and custom fields have their own panels) or of no use to a
 # reader.
-HIDDEN_FIELDS = frozenset(
-    {"id", "created", "last_updated", "custom_field_data", "tags", "comments"}
-)
+HIDDEN_FIELDS = frozenset({"id", "created", "last_updated", "custom_field_data", "tags", "comments"})
 
 
 def _row(label: str, kind: str, value: object) -> dict[str, object]:
@@ -101,7 +99,5 @@ class GenericDetailView(generic.ObjectView):
     def get_extra_context(self, request: HttpRequest, instance: models.Model) -> dict[str, object]:
         context = {**super().get_extra_context(request, instance)}
         context["detail_rows"] = detail_rows(instance)
-        context["detail_has_comments"] = any(
-            f.name == "comments" for f in instance._meta.concrete_fields
-        )
+        context["detail_has_comments"] = any(f.name == "comments" for f in instance._meta.concrete_fields)
         return context

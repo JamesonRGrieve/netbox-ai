@@ -2,11 +2,13 @@
 """Choice sets for the AI catalog + placement models. ``architecture`` and ``parameter_count`` are
 deliberately free-form ``CharField``s (new architectures appear constantly — a closed set would
 force a refactor per model, violating extensibility); the bounded axes below are real choice sets."""
+
 from utilities.choices import ChoiceSet
 
 
 class ModalityChoices(ChoiceSet):
     """What a model consumes/produces — drives which backend + planning rules apply."""
+
     TEXT = "text"
     VISION = "vision"
     EMBEDDING = "embedding"
@@ -25,6 +27,7 @@ class ModalityChoices(ChoiceSet):
 
 class ModelSourceTypeChoices(ChoiceSet):
     """How ``ModelCatalog.source`` is resolved — a *reference* to the weights, never the weights."""
+
     HF_REPO = "hf_repo"
     OLLAMA_TAG = "ollama_tag"
     URL = "url"
@@ -38,6 +41,7 @@ class ModelSourceTypeChoices(ChoiceSet):
 class QuantizationChoices(ChoiceSet):
     """Weight quantization of a variant (the ``family:quant`` axis). Extensible — add rows as new
     quant schemes land; the set is intentionally broad rather than per-backend."""
+
     FP16 = "fp16"
     BF16 = "bf16"
     FP8 = "fp8"
@@ -72,6 +76,7 @@ class QuantizationChoices(ChoiceSet):
 
 class DTypeChoices(ChoiceSet):
     """Runtime compute dtype passed to the backend (vLLM ``--dtype`` / SGLang equivalent)."""
+
     AUTO = "auto"
     FLOAT16 = "float16"
     BFLOAT16 = "bfloat16"
@@ -88,6 +93,7 @@ class DTypeChoices(ChoiceSet):
 
 class KVCacheQuantChoices(ChoiceSet):
     """KV-cache quantization (vLLM ``--kv-cache-dtype``). ``auto`` = backend default (unquantized)."""
+
     AUTO = "auto"
     FP8 = "fp8"
     INT8 = "int8"
@@ -101,6 +107,7 @@ class KVCacheQuantChoices(ChoiceSet):
 class DeploymentStatusChoices(ChoiceSet):
     """Lifecycle of an :class:`InferenceDeployment` / :class:`GatewayRoute`. NetBox stores the
     *planned* state; ``active`` means the renderer has materialized it (live health is monitoring)."""
+
     PLANNED = "planned"
     ACTIVE = "active"
     INACTIVE = "inactive"

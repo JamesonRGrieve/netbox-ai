@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """REST router registration."""
+
 from netbox.api.routers import NetBoxRouter
 
 from . import views

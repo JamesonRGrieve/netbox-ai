@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSets backing both the REST API and the UI list filters. FK filters are exposed by PK
 (``<fk>_id``) and, where there is a natural key, by name."""
+
 import django_filters
 from dcim.models import Device
 from django.db.models import Q
@@ -89,9 +90,7 @@ class InferenceDeploymentFilterSet(NetBoxModelFilterSet):
         fields = ["id", "served_model_name", "tensor_parallel", "pipeline_parallel", "max_model_len", "engine_version"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(served_model_name__icontains=value) | Q(variant__model__name__icontains=value)
-        )
+        return queryset.filter(Q(served_model_name__icontains=value) | Q(variant__model__name__icontains=value))
 
 
 class GatewayRouteFilterSet(NetBoxModelFilterSet):
@@ -136,10 +135,7 @@ class OwuiModelConfigFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = OwuiModelConfig
-        fields = ["id", "display_name", "web_search", "code_execution", "code_interpreter", "vision",
-                  "native_tools"]
+        fields = ["id", "display_name", "web_search", "code_execution", "code_interpreter", "vision", "native_tools"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(display_name__icontains=value) | Q(gateway_route__public_name__icontains=value)
-        )
+        return queryset.filter(Q(display_name__icontains=value) | Q(gateway_route__public_name__icontains=value))

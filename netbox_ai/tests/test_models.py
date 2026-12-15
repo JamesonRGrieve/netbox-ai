@@ -2,6 +2,7 @@
 """Model tests over a real DB: catalog identity, derived VRAM (override / reserved), the estimate
 arithmetic, and the placement validators (GPU count, tensor-parallel locality, VRAM budget,
 served-name-per-host, gpu_memory_utilization range)."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError

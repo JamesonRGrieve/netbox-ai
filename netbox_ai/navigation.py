@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Plugin navigation — Catalog (model SoT), Placement (GPUs + deployments), Gateway (bifrost)."""
+
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
 

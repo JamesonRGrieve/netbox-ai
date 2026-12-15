@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Generic NetBox CRUD views — one Object/List/Edit/Delete/BulkDelete set per model."""
+
 from netbox.views import generic
 
 from . import filtersets, forms, models, tables

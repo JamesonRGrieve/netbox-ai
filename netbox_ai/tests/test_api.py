@@ -3,6 +3,7 @@
 mixins; FK payloads are PKs (NetBox nested serializers accept a PK on write). create_data for the
 deployment uses a dedicated backend/host so served-name-per-host uniqueness never collides with the
 list fixtures."""
+
 from utilities.testing import APIViewTestCases
 
 from ..models import (
@@ -99,8 +100,12 @@ class InferenceDeploymentAPITest(*_CRUD):
         cls.create_data = [
             {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c1"},
             {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c2"},
-            {"service_instance": backend.pk, "variant": variant.pk, "served_model_name": "c3",
-             "engine_version": "0.35.0rc1.dev424"},
+            {
+                "service_instance": backend.pk,
+                "variant": variant.pk,
+                "served_model_name": "c3",
+                "engine_version": "0.35.0rc1.dev424",
+            },
         ]
 
 
@@ -133,9 +138,7 @@ class GatewayRouteTargetAPITest(*_CRUD):
         backend = make_service_instance(hostname="vllm-rt", catalog_name="vllm")
         variant = make_variant()
         deployments = [
-            InferenceDeployment.objects.create(
-                service_instance=backend, variant=variant, served_model_name=f"rt-{i}"
-            )
+            InferenceDeployment.objects.create(service_instance=backend, variant=variant, served_model_name=f"rt-{i}")
             for i in range(6)
         ]
         for i in range(3):

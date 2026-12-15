@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """REST viewsets — automatic CRUD via ``NetBoxModelViewSet`` over the AI models."""
+
 from netbox.api.viewsets import NetBoxModelViewSet
 
 from .. import filtersets
@@ -42,9 +43,7 @@ class GpuDeviceViewSet(NetBoxModelViewSet):
 
 
 class InferenceDeploymentViewSet(NetBoxModelViewSet):
-    queryset = InferenceDeployment.objects.prefetch_related(
-        "service_instance", "variant", "gpus", "tags"
-    )
+    queryset = InferenceDeployment.objects.prefetch_related("service_instance", "variant", "gpus", "tags")
     serializer_class = InferenceDeploymentSerializer
     filterset_class = filtersets.InferenceDeploymentFilterSet
 

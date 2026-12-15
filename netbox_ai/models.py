@@ -9,6 +9,7 @@ Derive-don't-store discipline: ``GpuDevice.vram_total_gb`` comes from the dcim p
 VRAM is Σ placements, and ``InferenceDeployment.estimated_vram_gb`` is computed — no stored copies,
 no drift.
 """
+
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
@@ -60,8 +61,12 @@ class ModelCatalog(NetBoxModel):
         max_length=32, blank=True, help_text="Parameter count label, e.g. 27B or 26B-A4B (MoE)."
     )
     modality = models.CharField(max_length=16, choices=ModalityChoices, default=ModalityChoices.TEXT)
-    source_type = models.CharField(max_length=16, choices=ModelSourceTypeChoices, default=ModelSourceTypeChoices.HF_REPO)
-    source = models.CharField(max_length=255, help_text="Weights reference (HF repo / ollama tag / URL) — not the blob.")
+    source_type = models.CharField(
+        max_length=16, choices=ModelSourceTypeChoices, default=ModelSourceTypeChoices.HF_REPO
+    )
+    source = models.CharField(
+        max_length=255, help_text="Weights reference (HF repo / ollama tag / URL) — not the blob."
+    )
     license = models.CharField(max_length=100, blank=True)
     default_context = models.PositiveIntegerField(null=True, blank=True, help_text="Default context window (tokens).")
     max_context = models.PositiveIntegerField(null=True, blank=True, help_text="Maximum supported context (tokens).")
@@ -97,9 +102,7 @@ class ModelVariant(NetBoxModel):
     class Meta:
         ordering = ["model", "quant"]
         verbose_name = "Model Variant"
-        constraints = [
-            models.UniqueConstraint(fields=["model", "quant"], name="netbox_ai_modelvariant_unique")
-        ]
+        constraints = [models.UniqueConstraint(fields=["model", "quant"], name="netbox_ai_modelvariant_unique")]
 
     def __str__(self):
         return f"{self.model.name}:{self.quant}"
@@ -121,7 +124,11 @@ class GpuDevice(NetBoxModel):
     )
     index = models.PositiveSmallIntegerField(help_text="GPU ordinal on the host (GPU0, GPU1, …).")
     gpu_hardware_object_type = models.ForeignKey(
-        "contenttypes.ContentType", on_delete=models.PROTECT, related_name="+", null=True, blank=True,
+        "contenttypes.ContentType",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
         limit_choices_to=GPU_HARDWARE_CT_LIMIT,
     )
     gpu_hardware_object_id = models.PositiveBigIntegerField(null=True, blank=True)
@@ -140,7 +147,9 @@ class GpuDevice(NetBoxModel):
         constraints = [
             models.UniqueConstraint(fields=["device", "index"], name="netbox_ai_gpudevice_unique_device_index")
         ]
-        indexes = [models.Index(fields=["gpu_hardware_object_type", "gpu_hardware_object_id"], name="netbox_ai_gpu_hw_idx")]
+        indexes = [
+            models.Index(fields=["gpu_hardware_object_type", "gpu_hardware_object_id"], name="netbox_ai_gpu_hw_idx")
+        ]
 
     def __str__(self):
         return f"{self.device} GPU{self.index}"
@@ -160,7 +169,10 @@ class GpuDevice(NetBoxModel):
         attribute = get_plugin_config("netbox_ai", "gpu_vram_attribute")
         module_type = getattr(hardware, "module_type", None)
         if module_type is not None:
-            for source in (getattr(module_type, "attribute_data", None), getattr(module_type, "custom_field_data", None)):
+            for source in (
+                getattr(module_type, "attribute_data", None),
+                getattr(module_type, "custom_field_data", None),
+            ):
                 if source and attribute in source:
                     return _as_float(source[attribute])
         own_cf = getattr(hardware, "custom_field_data", None)
@@ -180,7 +192,9 @@ class InferenceDeployment(NetBoxModel):
     tensor/pipeline parallelism. ``estimated_vram_gb`` is the derived per-GPU footprint (DESIGN §4)."""
 
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.PROTECT, related_name="ai_deployments",
+        "netbox_services.ServiceInstance",
+        on_delete=models.PROTECT,
+        related_name="ai_deployments",
         help_text="The running inference backend (vLLM/SGLang/Ollama/ComfyUI) this placement runs on.",
     )
     variant = models.ForeignKey(ModelVariant, on_delete=models.PROTECT, related_name="deployments")
@@ -198,7 +212,8 @@ class InferenceDeployment(NetBoxModel):
     served_model_name = models.CharField(max_length=200, help_text="Name the backend serves the model under.")
     status = models.CharField(max_length=16, choices=DeploymentStatusChoices, default=DeploymentStatusChoices.PLANNED)
     engine_version = models.CharField(
-        max_length=64, blank=True,
+        max_length=64,
+        blank=True,
         help_text="Backend engine release this deployment runs on (e.g. vLLM 0.34.0 or 0.35.0rc1.dev424); the "
         "renderer builds one engine environment per distinct version. Blank = the backend's default.",
     )
@@ -209,7 +224,9 @@ class InferenceDeployment(NetBoxModel):
         "system prompt on OwuiModelConfig.",
     )
     extra_args = ArrayField(
-        models.CharField(max_length=200), default=list, blank=True,
+        models.CharField(max_length=200),
+        default=list,
+        blank=True,
         help_text="Bounded escape hatch for backend args not yet a typed field (DESIGN §8 — ratchet to zero).",
     )
     description = models.CharField(max_length=255, blank=True)
@@ -285,9 +302,7 @@ def validate_deployment_placement(deployment, gpus):
 
     expected = deployment.tensor_parallel * deployment.pipeline_parallel
     if len(gpus) != expected:
-        raise ValidationError(
-            f"{len(gpus)} GPU(s) assigned but tensor_parallel × pipeline_parallel = {expected}."
-        )
+        raise ValidationError(f"{len(gpus)} GPU(s) assigned but tensor_parallel × pipeline_parallel = {expected}.")
 
     if deployment.tensor_parallel > 1:
         if len({g.device_id for g in gpus}) > 1:
@@ -317,7 +332,9 @@ class GatewayRoute(NetBoxModel):
     ``netbox-load-balancing-acl.LBRoutingRule`` (DESIGN §3)."""
 
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.PROTECT, related_name="gateway_routes",
+        "netbox_services.ServiceInstance",
+        on_delete=models.PROTECT,
+        related_name="gateway_routes",
         help_text="The bifrost gateway ServiceInstance this route lives on.",
     )
     public_name = models.CharField(max_length=200, help_text="Public model name clients call (the alias).")
@@ -379,11 +396,15 @@ class OwuiModelConfig(NetBoxModel):
     :attr:`InferenceDeployment.model_file_system_prompt` (the model-file/backend-level prompt)."""
 
     gateway_route = models.ForeignKey(
-        GatewayRoute, on_delete=models.CASCADE, related_name="owui_configs",
+        GatewayRoute,
+        on_delete=models.CASCADE,
+        related_name="owui_configs",
         help_text="The bifrost public model this OWUI config presents.",
     )
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.CASCADE, related_name="owui_model_configs",
+        "netbox_services.ServiceInstance",
+        on_delete=models.CASCADE,
+        related_name="owui_model_configs",
         help_text="The OpenWebUI instance this config applies to.",
     )
     display_name = models.CharField(
