@@ -33,7 +33,7 @@ class NetBoxAIConfig(PluginConfig):
     max_version = "4.6.99"
     # InferenceDeployment FKs netbox_services.ServiceInstance (required, not nullable), so the
     # dependency is hard and fails fast at startup — the netbox-load-balancing-acl pattern.
-    required_plugins = ["netbox_services"]
+    required_plugins = ("netbox_services",)
     default_settings = {
         # Budget = GpuDevice.vram_total_gb × headroom (leaves room for fragmentation/runtime growth).
         "vram_headroom": 0.9,
