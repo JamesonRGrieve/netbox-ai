@@ -15,14 +15,14 @@ class ModalityChoices(ChoiceSet):
     IMAGE_GEN = "image_gen"
     AUDIO_STT = "audio_stt"
     AUDIO_TTS = "audio_tts"
-    CHOICES = [
+    CHOICES = (
         (TEXT, "Text", "blue"),
         (VISION, "Vision", "indigo"),
         (EMBEDDING, "Embedding", "cyan"),
         (IMAGE_GEN, "Image generation", "purple"),
         (AUDIO_STT, "Audio (STT)", "teal"),
         (AUDIO_TTS, "Audio (TTS)", "green"),
-    ]
+    )
 
 
 class ModelSourceTypeChoices(ChoiceSet):
@@ -31,11 +31,11 @@ class ModelSourceTypeChoices(ChoiceSet):
     HF_REPO = "hf_repo"
     OLLAMA_TAG = "ollama_tag"
     URL = "url"
-    CHOICES = [
+    CHOICES = (
         (HF_REPO, "HuggingFace repo", "yellow"),
         (OLLAMA_TAG, "Ollama tag", "gray"),
         (URL, "URL", "blue"),
-    ]
+    )
 
 
 class QuantizationChoices(ChoiceSet):
@@ -56,7 +56,7 @@ class QuantizationChoices(ChoiceSet):
     Q3_K_M = "q3_k_m"
     AWQ = "awq"
     GPTQ = "gptq"
-    CHOICES = [
+    CHOICES = (
         (FP16, "FP16", "red"),
         (BF16, "BF16", "red"),
         (FP8, "FP8", "orange"),
@@ -71,7 +71,7 @@ class QuantizationChoices(ChoiceSet):
         (Q3_K_M, "Q3_K_M", "gray"),
         (AWQ, "AWQ", "purple"),
         (GPTQ, "GPTQ", "purple"),
-    ]
+    )
 
 
 class DTypeChoices(ChoiceSet):
@@ -82,13 +82,13 @@ class DTypeChoices(ChoiceSet):
     BFLOAT16 = "bfloat16"
     FLOAT32 = "float32"
     FP8 = "fp8"
-    CHOICES = [
+    CHOICES = (
         (AUTO, "Auto", "gray"),
         (FLOAT16, "float16", "blue"),
         (BFLOAT16, "bfloat16", "blue"),
         (FLOAT32, "float32", "indigo"),
         (FP8, "fp8", "orange"),
-    ]
+    )
 
 
 class KVCacheQuantChoices(ChoiceSet):
@@ -97,11 +97,11 @@ class KVCacheQuantChoices(ChoiceSet):
     AUTO = "auto"
     FP8 = "fp8"
     INT8 = "int8"
-    CHOICES = [
+    CHOICES = (
         (AUTO, "Auto", "gray"),
         (FP8, "FP8", "orange"),
         (INT8, "INT8", "yellow"),
-    ]
+    )
 
 
 class DeploymentStatusChoices(ChoiceSet):
@@ -111,8 +111,8 @@ class DeploymentStatusChoices(ChoiceSet):
     PLANNED = "planned"
     ACTIVE = "active"
     INACTIVE = "inactive"
-    CHOICES = [
+    CHOICES = (
         (PLANNED, "Planned", "blue"),
         (ACTIVE, "Active", "green"),
         (INACTIVE, "Inactive", "gray"),
-    ]
+    )

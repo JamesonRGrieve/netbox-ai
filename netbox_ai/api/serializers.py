@@ -30,7 +30,7 @@ class ModelCatalogSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = ModelCatalog
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -46,8 +46,8 @@ class ModelCatalogSerializer(NetBoxModelSerializer):
             "default_context",
             "max_context",
             *_META,
-        ]
-        brief_fields = ["id", "url", "display", "name", "display_name"]
+        )
+        brief_fields = ("id", "url", "display", "name", "display_name")
 
 
 class ModelVariantSerializer(NetBoxModelSerializer):
@@ -56,8 +56,8 @@ class ModelVariantSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = ModelVariant
-        fields = ["id", "url", "display", "model", "quant", "weights_vram_gb", "recommended_context", *_META]
-        brief_fields = ["id", "url", "display", "model", "quant"]
+        fields = ("id", "url", "display", "model", "quant", "weights_vram_gb", "recommended_context", *_META)
+        brief_fields = ("id", "url", "display", "model", "quant")
 
 
 class GpuDeviceSerializer(NetBoxModelSerializer):
@@ -70,7 +70,7 @@ class GpuDeviceSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GpuDevice
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -85,8 +85,8 @@ class GpuDeviceSerializer(NetBoxModelSerializer):
             "interconnect_group",
             "description",
             *_META,
-        ]
-        brief_fields = ["id", "url", "display", "device", "index"]
+        )
+        brief_fields = ("id", "url", "display", "device", "index")
 
     @extend_schema_field(serializers.JSONField(allow_null=True))
     def get_gpu_hardware(self, obj):
@@ -113,7 +113,7 @@ class InferenceDeploymentSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = InferenceDeployment
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -135,8 +135,8 @@ class InferenceDeploymentSerializer(NetBoxModelSerializer):
             "estimated_vram_total_gb",
             "description",
             *_META,
-        ]
-        brief_fields = ["id", "url", "display", "served_model_name", "status"]
+        )
+        brief_fields = ("id", "url", "display", "served_model_name", "status")
 
 
 class GatewayRouteSerializer(NetBoxModelSerializer):
@@ -149,7 +149,7 @@ class GatewayRouteSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GatewayRoute
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -160,8 +160,8 @@ class GatewayRouteSerializer(NetBoxModelSerializer):
             "targets",
             "description",
             *_META,
-        ]
-        brief_fields = ["id", "url", "display", "public_name"]
+        )
+        brief_fields = ("id", "url", "display", "public_name")
 
     @extend_schema_field(serializers.ListField(child=serializers.JSONField()))
     def get_targets(self, obj):
@@ -184,8 +184,8 @@ class GatewayRouteTargetSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GatewayRouteTarget
-        fields = ["id", "url", "display", "route", "deployment", "order", "weight", *_META]
-        brief_fields = ["id", "url", "display", "deployment", "order"]
+        fields = ("id", "url", "display", "route", "deployment", "order", "weight", *_META)
+        brief_fields = ("id", "url", "display", "deployment", "order")
 
 
 class OwuiModelConfigSerializer(NetBoxModelSerializer):
@@ -195,7 +195,7 @@ class OwuiModelConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = OwuiModelConfig
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -209,5 +209,5 @@ class OwuiModelConfigSerializer(NetBoxModelSerializer):
             "vision",
             "native_tools",
             *_META,
-        ]
-        brief_fields = ["id", "url", "display", "gateway_route", "service_instance", "display_name"]
+        )
+        brief_fields = ("id", "url", "display", "gateway_route", "service_instance", "display_name")

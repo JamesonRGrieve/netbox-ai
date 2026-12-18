@@ -14,5 +14,6 @@ from .models import InferenceDeployment, validate_deployment_placement
 
 @receiver(m2m_changed, sender=InferenceDeployment.gpus.through)
 def _validate_deployment_gpus(sender, instance, action, **kwargs):
+    del sender
     if action in ("post_add", "post_remove", "post_clear"):
         validate_deployment_placement(instance, instance.gpus.all())

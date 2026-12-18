@@ -45,7 +45,7 @@ class ModelCatalogForm(NetBoxModelForm):
 
     class Meta:
         model = ModelCatalog
-        fields = [
+        fields = (
             "name",
             "display_name",
             "description",
@@ -58,7 +58,7 @@ class ModelCatalogForm(NetBoxModelForm):
             "default_context",
             "max_context",
             "tags",
-        ]
+        )
 
 
 class ModelVariantForm(NetBoxModelForm):
@@ -66,7 +66,7 @@ class ModelVariantForm(NetBoxModelForm):
 
     class Meta:
         model = ModelVariant
-        fields = ["model", "quant", "weights_vram_gb", "recommended_context", "tags"]
+        fields = ("model", "quant", "weights_vram_gb", "recommended_context", "tags")
 
 
 class GpuDeviceForm(NetBoxModelForm):
@@ -83,7 +83,7 @@ class GpuDeviceForm(NetBoxModelForm):
 
     class Meta:
         model = GpuDevice
-        fields = ["device", "index", "interconnect_group", "vram_total_gb_override", "description", "tags"]
+        fields = ("device", "index", "interconnect_group", "vram_total_gb_override", "description", "tags")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -119,7 +119,7 @@ class InferenceDeploymentForm(NetBoxModelForm):
 
     class Meta:
         model = InferenceDeployment
-        fields = [
+        fields = (
             "served_model_name",
             "service_instance",
             "variant",
@@ -136,7 +136,7 @@ class InferenceDeploymentForm(NetBoxModelForm):
             "extra_args",
             "description",
             "tags",
-        ]
+        )
 
     def clean(self):
         super().clean()
@@ -155,7 +155,7 @@ class GatewayRouteForm(NetBoxModelForm):
 
     class Meta:
         model = GatewayRoute
-        fields = ["public_name", "service_instance", "status", "rate_limit", "description", "tags"]
+        fields = ("public_name", "service_instance", "status", "rate_limit", "description", "tags")
 
 
 class GatewayRouteTargetForm(NetBoxModelForm):
@@ -164,7 +164,7 @@ class GatewayRouteTargetForm(NetBoxModelForm):
 
     class Meta:
         model = GatewayRouteTarget
-        fields = ["route", "deployment", "order", "weight", "tags"]
+        fields = ("route", "deployment", "order", "weight", "tags")
 
 
 class OwuiModelConfigForm(NetBoxModelForm):
@@ -181,7 +181,7 @@ class OwuiModelConfigForm(NetBoxModelForm):
 
     class Meta:
         model = OwuiModelConfig
-        fields = [
+        fields = (
             "gateway_route",
             "service_instance",
             "display_name",
@@ -192,7 +192,7 @@ class OwuiModelConfigForm(NetBoxModelForm):
             "vision",
             "native_tools",
             "tags",
-        ]
+        )
 
 
 # --- Filter forms -----------------------------------------------------------------------------

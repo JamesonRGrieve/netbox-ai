@@ -17,6 +17,8 @@ validation** (NetBox is the SoT + validator; an external planner decides placeme
 weights are an object-store / registry *reference*, never a stored blob.
 """
 
+from typing import Any, ClassVar
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.0.2"
@@ -34,7 +36,7 @@ class NetBoxAIConfig(PluginConfig):
     # InferenceDeployment FKs netbox_services.ServiceInstance (required, not nullable), so the
     # dependency is hard and fails fast at startup — the netbox-load-balancing-acl pattern.
     required_plugins = ("netbox_services",)
-    default_settings = {
+    default_settings: ClassVar[Any] = {
         # Budget = GpuDevice.vram_total_gb × headroom (leaves room for fragmentation/runtime growth).
         "vram_headroom": 0.9,
         # KV-cache VRAM estimate coefficient: GiB consumed per 1k tokens of max_model_len. A declared

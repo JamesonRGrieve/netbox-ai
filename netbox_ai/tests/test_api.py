@@ -4,6 +4,8 @@ mixins; FK payloads are PKs (NetBox nested serializers accept a PK on write). cr
 deployment uses a dedicated backend/host so served-name-per-host uniqueness never collides with the
 list fixtures."""
 
+from typing import Any, ClassVar
+
 from utilities.testing import APIViewTestCases
 
 from ..models import (
@@ -37,8 +39,8 @@ _CRUD = (
 
 class ModelCatalogAPITest(*_CRUD):
     model = ModelCatalog
-    brief_fields = ["display", "display_name", "id", "name", "url"]
-    bulk_update_data = {"license": "MIT"}
+    brief_fields: ClassVar[Any] = ["display", "display_name", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"license": "MIT"}
 
     @classmethod
     def setUpTestData(cls):
@@ -53,8 +55,8 @@ class ModelCatalogAPITest(*_CRUD):
 
 class ModelVariantAPITest(*_CRUD):
     model = ModelVariant
-    brief_fields = ["display", "id", "model", "quant", "url"]
-    bulk_update_data = {"recommended_context": 4096}
+    brief_fields: ClassVar[Any] = ["display", "id", "model", "quant", "url"]
+    bulk_update_data: ClassVar[Any] = {"recommended_context": 4096}
 
     @classmethod
     def setUpTestData(cls):
@@ -70,8 +72,8 @@ class ModelVariantAPITest(*_CRUD):
 
 class GpuDeviceAPITest(*_CRUD):
     model = GpuDevice
-    brief_fields = ["device", "display", "id", "index", "url"]
-    bulk_update_data = {"interconnect_group": "nvlink0"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "index", "url"]
+    bulk_update_data: ClassVar[Any] = {"interconnect_group": "nvlink0"}
 
     @classmethod
     def setUpTestData(cls):
@@ -87,8 +89,8 @@ class GpuDeviceAPITest(*_CRUD):
 
 class InferenceDeploymentAPITest(*_CRUD):
     model = InferenceDeployment
-    brief_fields = ["display", "id", "served_model_name", "status", "url"]
-    bulk_update_data = {"status": "active"}
+    brief_fields: ClassVar[Any] = ["display", "id", "served_model_name", "status", "url"]
+    bulk_update_data: ClassVar[Any] = {"status": "active"}
 
     @classmethod
     def setUpTestData(cls):
@@ -111,8 +113,8 @@ class InferenceDeploymentAPITest(*_CRUD):
 
 class GatewayRouteAPITest(*_CRUD):
     model = GatewayRoute
-    brief_fields = ["display", "id", "public_name", "url"]
-    bulk_update_data = {"rate_limit": 120}
+    brief_fields: ClassVar[Any] = ["display", "id", "public_name", "url"]
+    bulk_update_data: ClassVar[Any] = {"rate_limit": 120}
 
     @classmethod
     def setUpTestData(cls):
@@ -128,8 +130,8 @@ class GatewayRouteAPITest(*_CRUD):
 
 class GatewayRouteTargetAPITest(*_CRUD):
     model = GatewayRouteTarget
-    brief_fields = ["deployment", "display", "id", "order", "url"]
-    bulk_update_data = {"weight": 5}
+    brief_fields: ClassVar[Any] = ["deployment", "display", "id", "order", "url"]
+    bulk_update_data: ClassVar[Any] = {"weight": 5}
 
     @classmethod
     def setUpTestData(cls):
@@ -152,8 +154,8 @@ class GatewayRouteTargetAPITest(*_CRUD):
 
 class OwuiModelConfigAPITest(*_CRUD):
     model = OwuiModelConfig
-    brief_fields = ["display", "display_name", "gateway_route", "id", "service_instance", "url"]
-    bulk_update_data = {"vision": True}
+    brief_fields: ClassVar[Any] = ["display", "display_name", "gateway_route", "id", "service_instance", "url"]
+    bulk_update_data: ClassVar[Any] = {"vision": True}
 
     @classmethod
     def setUpTestData(cls):

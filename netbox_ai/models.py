@@ -72,7 +72,7 @@ class ModelCatalog(NetBoxModel):
     max_context = models.PositiveIntegerField(null=True, blank=True, help_text="Maximum supported context (tokens).")
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Model Catalog"
         verbose_name_plural = "Model Catalog"
 
@@ -100,9 +100,9 @@ class ModelVariant(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["model", "quant"]
+        ordering = ("model", "quant")
         verbose_name = "Model Variant"
-        constraints = [models.UniqueConstraint(fields=["model", "quant"], name="netbox_ai_modelvariant_unique")]
+        constraints = (models.UniqueConstraint(fields=["model", "quant"], name="netbox_ai_modelvariant_unique"),)
 
     def __str__(self):
         return f"{self.model.name}:{self.quant}"
@@ -142,14 +142,14 @@ class GpuDevice(NetBoxModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["device", "index"]
+        ordering = ("device", "index")
         verbose_name = "GPU Device"
-        constraints = [
-            models.UniqueConstraint(fields=["device", "index"], name="netbox_ai_gpudevice_unique_device_index")
-        ]
-        indexes = [
-            models.Index(fields=["gpu_hardware_object_type", "gpu_hardware_object_id"], name="netbox_ai_gpu_hw_idx")
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=["device", "index"], name="netbox_ai_gpudevice_unique_device_index"),
+        )
+        indexes = (
+            models.Index(fields=["gpu_hardware_object_type", "gpu_hardware_object_id"], name="netbox_ai_gpu_hw_idx"),
+        )
 
     def __str__(self):
         return f"{self.device} GPU{self.index}"
@@ -232,7 +232,7 @@ class InferenceDeployment(NetBoxModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["service_instance", "served_model_name"]
+        ordering = ("service_instance", "served_model_name")
         verbose_name = "Inference Deployment"
 
     def __str__(self):
@@ -346,13 +346,13 @@ class GatewayRoute(NetBoxModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["service_instance", "public_name"]
+        ordering = ("service_instance", "public_name")
         verbose_name = "Gateway Route"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["service_instance", "public_name"], name="netbox_ai_gatewayroute_unique_name"
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return self.public_name
@@ -374,11 +374,11 @@ class GatewayRouteTarget(NetBoxModel):
     weight = models.PositiveSmallIntegerField(default=1, help_text="Relative weight among equal-order targets.")
 
     class Meta:
-        ordering = ["route", "order", "pk"]
+        ordering = ("route", "order", "pk")
         verbose_name = "Gateway Route Target"
-        constraints = [
-            models.UniqueConstraint(fields=["route", "deployment"], name="netbox_ai_gatewayroutetarget_unique")
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=["route", "deployment"], name="netbox_ai_gatewayroutetarget_unique"),
+        )
 
     def __str__(self):
         return f"{self.route.public_name} → {self.deployment.served_model_name} (#{self.order})"
@@ -426,14 +426,14 @@ class OwuiModelConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["service_instance", "gateway_route"]
+        ordering = ("service_instance", "gateway_route")
         verbose_name = "OWUI Model Config"
         verbose_name_plural = "OWUI Model Configs"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["gateway_route", "service_instance"], name="netbox_ai_owuimodelconfig_unique"
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return f"{self.display_name or self.gateway_route.public_name} @ {self.service_instance}"

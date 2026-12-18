@@ -33,7 +33,7 @@ class ModelCatalogFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = ModelCatalog
-        fields = ["id", "name", "display_name", "architecture", "parameter_count", "license"]
+        fields = ("id", "name", "display_name", "architecture", "parameter_count", "license")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -55,7 +55,7 @@ class ModelVariantFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = ModelVariant
-        fields = ["id", "recommended_context"]
+        fields = ("id", "recommended_context")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(model__name__icontains=value) | Q(quant__icontains=value))
@@ -68,7 +68,7 @@ class GpuDeviceFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = GpuDevice
-        fields = ["id", "index", "interconnect_group"]
+        fields = ("id", "index", "interconnect_group")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(device__name__icontains=value) | Q(interconnect_group__icontains=value))
@@ -87,7 +87,7 @@ class InferenceDeploymentFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = InferenceDeployment
-        fields = ["id", "served_model_name", "tensor_parallel", "pipeline_parallel", "max_model_len", "engine_version"]
+        fields = ("id", "served_model_name", "tensor_parallel", "pipeline_parallel", "max_model_len", "engine_version")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(served_model_name__icontains=value) | Q(variant__model__name__icontains=value))
@@ -101,7 +101,7 @@ class GatewayRouteFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = GatewayRoute
-        fields = ["id", "public_name", "rate_limit"]
+        fields = ("id", "public_name", "rate_limit")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(public_name__icontains=value))
@@ -117,7 +117,7 @@ class GatewayRouteTargetFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = GatewayRouteTarget
-        fields = ["id", "order", "weight"]
+        fields = ("id", "order", "weight")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -135,7 +135,7 @@ class OwuiModelConfigFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = OwuiModelConfig
-        fields = ["id", "display_name", "web_search", "code_execution", "code_interpreter", "vision", "native_tools"]
+        fields = ("id", "display_name", "web_search", "code_execution", "code_interpreter", "vision", "native_tools")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(display_name__icontains=value) | Q(gateway_route__public_name__icontains=value))
