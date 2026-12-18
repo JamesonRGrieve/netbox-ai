@@ -9,14 +9,6 @@ from typing import Any
 from netbox_services.orm import manager
 
 from netbox_ai.models import GatewayRouteTarget
-from netbox_ai.tests.utils import (
-    make_catalog,
-    make_deployment,
-    make_gpu,
-    make_owui_config,
-    make_route,
-    make_variant,
-)
 
 
 _django_test: Any = import_module("django.test")
@@ -33,13 +25,14 @@ class AIViewsTest(_TestCase):
     def setUpTestData(cls) -> None:
         users_mod: Any = import_module("users.models")
         cls.user = users_mod.User.objects.create_superuser("ai-viewer", "ai@example.com", "pass")
-        catalog = make_catalog("view-model")
-        variant = make_variant(catalog=catalog)
-        gpu = make_gpu()
-        deployment = make_deployment(variant=variant, gpus=[gpu])
-        route = make_route()
+        utils: Any = import_module("netbox_ai.tests.utils")
+        catalog = utils.make_catalog("view-model")
+        variant = utils.make_variant(catalog=catalog)
+        gpu = utils.make_gpu()
+        deployment = utils.make_deployment(variant=variant, gpus=[gpu])
+        route = utils.make_route()
         target = manager(GatewayRouteTarget).create(route=route, deployment=deployment)
-        owui = make_owui_config(gateway_route=route)
+        owui = utils.make_owui_config(gateway_route=route)
         cls.objects = {
             "modelcatalog": catalog,
             "modelvariant": variant,
