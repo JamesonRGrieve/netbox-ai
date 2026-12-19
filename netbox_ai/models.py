@@ -10,6 +10,8 @@ VRAM is Σ placements, and ``InferenceDeployment.estimated_vram_gb`` is computed
 no drift.
 """
 
+from typing import ClassVar
+
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
@@ -72,7 +74,7 @@ class ModelCatalog(NetBoxModel):
     max_context = models.PositiveIntegerField(null=True, blank=True, help_text="Maximum supported context (tokens).")
 
     class Meta:
-        ordering = ("name",)
+        ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Model Catalog"
         verbose_name_plural = "Model Catalog"
 
@@ -100,7 +102,7 @@ class ModelVariant(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("model", "quant")
+        ordering: ClassVar[list[str]] = ["model", "quant"]
         verbose_name = "Model Variant"
         constraints = (models.UniqueConstraint(fields=["model", "quant"], name="netbox_ai_modelvariant_unique"),)
 
@@ -142,7 +144,7 @@ class GpuDevice(NetBoxModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ("device", "index")
+        ordering: ClassVar[list[str]] = ["device", "index"]
         verbose_name = "GPU Device"
         constraints = (
             models.UniqueConstraint(fields=["device", "index"], name="netbox_ai_gpudevice_unique_device_index"),
@@ -232,7 +234,7 @@ class InferenceDeployment(NetBoxModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ("service_instance", "served_model_name")
+        ordering: ClassVar[list[str]] = ["service_instance", "served_model_name"]
         verbose_name = "Inference Deployment"
 
     def __str__(self):
@@ -346,7 +348,7 @@ class GatewayRoute(NetBoxModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ("service_instance", "public_name")
+        ordering: ClassVar[list[str]] = ["service_instance", "public_name"]
         verbose_name = "Gateway Route"
         constraints = (
             models.UniqueConstraint(
@@ -374,7 +376,7 @@ class GatewayRouteTarget(NetBoxModel):
     weight = models.PositiveSmallIntegerField(default=1, help_text="Relative weight among equal-order targets.")
 
     class Meta:
-        ordering = ("route", "order", "pk")
+        ordering: ClassVar[list[str]] = ["route", "order", "pk"]
         verbose_name = "Gateway Route Target"
         constraints = (
             models.UniqueConstraint(fields=["route", "deployment"], name="netbox_ai_gatewayroutetarget_unique"),
@@ -426,7 +428,7 @@ class OwuiModelConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("service_instance", "gateway_route")
+        ordering: ClassVar[list[str]] = ["service_instance", "gateway_route"]
         verbose_name = "OWUI Model Config"
         verbose_name_plural = "OWUI Model Configs"
         constraints = (
